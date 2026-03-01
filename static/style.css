@@ -1,0 +1,89 @@
+/* ---------- BODY ---------- */
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+}
+
+/* ---------- SIDEBAR ---------- */
+.sidebar{
+    position:fixed;
+    width:230px;
+    height:100%;
+    background:rgba(0,0,0,0.4);
+    backdrop-filter:blur(15px);
+    padding-top:30px;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.sidebar a{
+    display:block;
+    padding:15px 25px;
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+/* ✅ FIXED HOVER */
+.sidebar a:hover{
+    background:#00c6ff;
+}
+
+/* ---------- MAIN AREA ---------- */
+.main{
+    margin-left:240px;
+    padding:30px;
+}
+
+/* ---------- CARDS ---------- */
+.cards{
+    display:flex;
+    gap:25px;
+    margin-top:20px;
+}
+
+.card{
+    flex:1;
+    background:rgba(255,255,255,0.1);
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 0 20px rgba(0,0,0,0.5);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+/* ---------- CHART AREA ---------- */
+.charts{
+    display:flex;
+    gap:30px;
+    margin-top:40px;
+}
+
+.charts img{
+    width:450px;
+    border-radius:12px;
+}
+
+/* ---------- BUTTON ---------- */
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:8px;
+    background:#00c6ff;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#0072ff;
+}

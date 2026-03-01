@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Search</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+min-height:100vh;
+background: radial-gradient(circle at top, #1e3a8a, #0f172a);
+color:white;
+padding:40px;
+}
+
+h1{
+text-align:center;
+margin-bottom:30px;
+}
+
+form{
+text-align:center;
+margin-bottom:30px;
+}
+
+input{
+padding:10px;
+width:300px;
+border-radius:6px;
+border:none;
+}
+
+button{
+padding:10px 20px;
+background:#2563eb;
+border:none;
+border-radius:6px;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#1e40af;
+}
+
+.data{
+width:80%;
+margin:auto;
+border-collapse:collapse;
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+}
+
+.data th, .data td{
+padding:10px;
+text-align:center;
+}
+
+.data th{
+background:#2563eb;
+}
+
+.data tr:nth-child(even){
+background:rgba(255,255,255,0.05);
+}
+
+.btn{
+display:inline-block;
+margin-top:30px;
+padding:10px 25px;
+background:#2563eb;
+color:white;
+text-decoration:none;
+border-radius:8px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Smart Search - {{ table_name }}</h1>
+
+<form method="POST">
+<input type="text" name="keyword" placeholder="Enter keyword..." required>
+<button type="submit">Search</button>
+</form>
+
+<div style="text-align:center;">
+{{ tables | safe }}
+</div>
+
+<center>
+<a href="/" class="btn">Back Home</a>
+</center>
+
+</body>
+</html>

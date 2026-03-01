@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+/* BACKGROUND (Same Animated Style) */
+body{
+min-height:100vh;
+background: radial-gradient(circle at top, #1e3a8a, #0f172a);
+color:white;
+overflow-x:hidden;
+position:relative;
+}
+
+/* TOP LIGHT EFFECT */
+body::before{
+content:"";
+position:absolute;
+top:-200px;
+left:50%;
+transform:translateX(-50%);
+width:1200px;
+height:800px;
+background:repeating-radial-gradient(
+circle at center,
+rgba(255,255,255,0.15) 0px,
+rgba(255,255,255,0.15) 2px,
+transparent 2px,
+transparent 25px
+);
+opacity:0.15;
+animation:rotate 40s linear infinite;
+}
+
+@keyframes rotate{
+from{ transform:translateX(-50%) rotate(0deg); }
+to{ transform:translateX(-50%) rotate(360deg); }
+}
+
+/* NAVBAR */
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 60px;
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+}
+
+.logo{
+font-size:22px;
+font-weight:600;
+color:#60a5fa;
+}
+
+/* CONTAINER */
+.container{
+width:90%;
+margin:auto;
+margin-top:40px;
+}
+
+/* STATS CARDS */
+.stats{
+display:flex;
+gap:30px;
+flex-wrap:wrap;
+margin-bottom:40px;
+}
+
+.card{
+flex:1;
+min-width:250px;
+background:rgba(255,255,255,0.1);
+padding:30px;
+border-radius:15px;
+text-align:center;
+backdrop-filter:blur(8px);
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.card h2{
+font-size:40px;
+color:#60a5fa;
+margin-bottom:10px;
+}
+
+/* CHART SECTION */
+.charts{
+display:flex;
+gap:40px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.chart-box{
+background:rgba(255,255,255,0.1);
+padding:30px;
+border-radius:15px;
+backdrop-filter:blur(8px);
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.chart-box img{
+width:450px;
+max-width:100%;
+border-radius:10px;
+}
+
+/* BUTTON */
+.back-btn{
+display:inline-block;
+margin-top:30px;
+padding:10px 25px;
+background:#2563eb;
+color:white;
+text-decoration:none;
+border-radius:8px;
+}
+
+.back-btn:hover{
+background:#1e40af;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+<div class="logo">Analytics Dashboard</div>
+</div>
+
+<div class="container">
+
+<!-- STATS -->
+<div class="stats">
+
+<div class="card">
+<h2>{{ rows }}</h2>
+<p>Total Rows</p>
+</div>
+
+<div class="card">
+<h2>{{ columns }}</h2>
+<p>Total Columns</p>
+</div>
+
+</div>
+
+<!-- CHARTS -->
+<div class="charts">
+
+<div class="chart-box">
+<h3>Bar Chart</h3>
+<br>
+<img src="/{{ chart }}" alt="Bar Chart">
+</div>
+
+<div class="chart-box">
+<h3>Pie Chart</h3>
+<br>
+<img src="/{{ pie }}" alt="Pie Chart">
+</div>
+
+</div>
+
+<center>
+<a href="/" class="back-btn">Back to Home</a>
+</center>
+
+</div>
+
+</body>
+</html>
